@@ -1,1 +1,30 @@
+name: Build EXE
 
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+
+      - name: Télécharger le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer PyInstaller
+        run: pip install pyinstaller
+
+      - name: Compiler le programme
+        run: pyinstaller --onefile main.py
+
+      - name: Sauvegarder le EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: programme-exe
+          path: dist/*.exe
